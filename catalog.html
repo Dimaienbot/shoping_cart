@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог пород кошек</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог пород</a></li>
+        </ul>
+    </nav>
+    <hr>
+
+    <h1>Каталог пород</h1>
+
+    <div class="filter">
+        <label for="wool-filter">Фильтр по типу шерсти:</label>
+        <select id="wool-filter">
+            <option value="all">Все</option>
+            <option value="short">Короткошёрстные</option>
+            <option value="long">Длинношёрстные</option>
+        </select>
+    </div>
+
+    <div class="catalog-container">
+        <div class="product" data-category="short" data-price="500" data-name="Сиамская кошка" data-image="images/siamese_full.jpg">
+            <img src="images/siamese_full.jpg" alt="Сиамская кошка" width="200">
+            <h3>Сиамская кошка</h3>
+            <p class="price">Цена: 500$</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+            <br>
+            <a href="siamese.html">Подробнее</a>
+        </div>
+
+        <div class="product" data-category="long" data-price="800" data-name="Мейн-кун" data-image="images/mainecoon_full.jpg">
+            <img src="images/mainecoon_full.jpg" alt="Мейн-кун" width="200">
+            <h3>Мейн-кун</h3>
+            <p class="price">Цена: 800$</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+            <br>
+            <a href="mainecoon.html">Подробнее</a>
+        </div>
+
+        <div class="product" data-category="short" data-price="600" data-name="Британская короткошерстная" data-image="images/british_full.jpg">
+            <img src="images/british_full.jpg" alt="Британская короткошерстная" width="200">
+            <h3>Британская короткошерстная</h3>
+            <p class="price">Цена: 600$</p>
+            <button class="add-to-cart">Добавить в корзину</button>
+            <br>
+            <a href="british.html">Подробнее</a>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="cart">
+        <h2>Корзина</h2>
+        <div id="cart-items">
+         
+        </div>
+        <p id="cart-total">Итого: 0$</p>
+        <button id="checkout">Оплатить</button>
+        <button id="clear-cart">Очистить корзину</button>
+    </div>
+
+    <hr>
+    <footer>
+        &copy; Все права защищены
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
