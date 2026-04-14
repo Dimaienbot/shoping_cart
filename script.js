@@ -8,24 +8,42 @@ const checkoutButton = document.getElementById('checkout');
 const clearCartButton = document.getElementById('clear-cart');
 const woolFilter = document.getElementById('wool-filter');
 
-const addToCart = (product) => {
-    cart.push(product);
-    renderCart();
+
+const saveCartToLocalStorage = () => {
+    localStorage.setItem('catCart', JSON.stringify(cart));
 };
 
+
+const loadCartFromLocalStorage = () => {
+    const savedCart = localStorage.getItem('catCart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        renderCart();
+    }
+};
+
+
+
+const addToCart = (product) => {
+    cart.push(product);
+    saveCartToLocalStorage();  
+    renderCart();
+};
 
 const removeFromCart = (index) => {
     cart.splice(index, 1);
+    saveCartToLocalStorage();  
     renderCart();
 };
-
 
 const calculateTotal = () => cart.reduce((sum, item) => sum + item.price, 0);
 
 const clearCart = () => {
     cart = [];
+    saveCartToLocalStorage();  
     renderCart();
 };
+
 
 
 const renderCart = () => {
@@ -46,7 +64,7 @@ const renderCart = () => {
 
         document.querySelectorAll('.remove-item').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                const index = e.target.dataset.index;
+                const index = parseInt(e.target.dataset.index);
                 removeFromCart(index);
             });
         });
@@ -54,6 +72,8 @@ const renderCart = () => {
 
     cartTotalP.textContent = `Итого: ${calculateTotal()}$`;
 };
+
+
 
 addToCartButtons.forEach(button => {
     button.addEventListener('click', (event) => {
@@ -80,17 +100,19 @@ checkoutButton.addEventListener('click', () => {
 });
 
 
+
 woolFilter.addEventListener('change', (e) => {
     const selectedCategory = e.target.value;
 
     productCards.forEach(card => {
         const cardCategory = card.dataset.category;
         if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-            card.style.display = 'block'; 
+            card.style.display = 'block';
         } else {
             card.style.display = 'none';
         }
     });
 });
 
-renderCart();
+
+loadCartFromLocalStorage();
